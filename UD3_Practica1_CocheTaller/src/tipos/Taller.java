@@ -81,7 +81,7 @@ public class Taller {
 
 	private static void validarTexto(String texto, String campo) {
 	if(texto==null||texto.isBlank()) {
-		throw new IllegalArgumentException(campo + "campo no puede estar vacio");
+		throw new IllegalArgumentException(campo + "no puede estar vacio");
 	}
 	
   }
