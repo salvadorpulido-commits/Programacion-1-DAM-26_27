@@ -8,7 +8,7 @@ public class Coche {
 	private Double precioEstimado; // Dato numérico para hacer los cálculos del taller (más caro, media, IVA)
 	private Estado estado; // Estado del coche dentro del taller (enum para evitar errores de escritura)
 	
-	
+
 	// El constructor valida todos los datos antes de asignarlos, así nunca existe un coche a medias
 	public Coche(String matricula, String marca, String modelo, Double precioEstimado, Estado estado) {
 		
