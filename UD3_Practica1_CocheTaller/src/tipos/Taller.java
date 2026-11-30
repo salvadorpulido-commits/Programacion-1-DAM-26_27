@@ -103,11 +103,11 @@ public class Taller {
 	
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder("Taller " + nombre + " (" + coches.size() + " coches)\n");
-		for (Coche c : coches) {
-			sb.append("  ").append(c).append("\n");
-		}
-		return sb.toString();
+	    String texto = "Taller " + nombre + " (" + coches.size() + " coches)\n";
+	    for (Coche c : coches) {
+	        texto = texto + "  " + c + "\n";
+	    }
+	    return texto;
 	}
 
 	private static void validarTexto(String texto, String campo) {
