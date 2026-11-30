@@ -70,20 +70,51 @@ public class Taller {
 		return res;
 	}
 
+	public Coche obtenerCocheMasCaro() {
+		Coche mayor = null;
+		for (Coche c : coches) {
+			if (mayor == null || c.getPrecioEstimado().compareTo(mayor.getPrecioEstimado()) > 0) {
+				mayor = c;
+			}
+		}
+		return mayor;
+	}
+	
+	public Double calcularPrecioMedio() {
+	    if (coches.isEmpty()) {
+	        return 0.0;
+	    }
+	    Double suma = 0.0;
+	    for (Coche c : coches) {
+	        suma += c.getPrecioEstimado();
+	    }
+	    return suma / coches.size();
+	}
+
+	public Integer contarCochesReparados() {
+	    Integer contador = 0;
+	    for (Coche c : coches) {
+	        if (c.getEstado() == Estado.REPARADO) {
+	            contador++;
+	        }
+	    }
+	    return contador;
+	}
+	
 	@Override
 	public String toString() {
-		 StringBuilder sb = new StringBuilder("Taller " + nombre + " (" + coches.size() + " coches)\n");
-		    for (Coche c : coches) {
-		        sb.append("  ").append(c).append("\n");
-		    }
-		    return sb.toString();
+		StringBuilder sb = new StringBuilder("Taller " + nombre + " (" + coches.size() + " coches)\n");
+		for (Coche c : coches) {
+			sb.append("  ").append(c).append("\n");
+		}
+		return sb.toString();
 	}
 
 	private static void validarTexto(String texto, String campo) {
-	if(texto==null||texto.isBlank()) {
-		throw new IllegalArgumentException(campo + "no puede estar vacio");
+		if (texto == null || texto.isBlank()) {
+			throw new IllegalArgumentException(campo + " no puede estar vacio");
+		}
+
 	}
-	
-  }
 
 }
