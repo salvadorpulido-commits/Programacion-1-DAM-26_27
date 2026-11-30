@@ -5,10 +5,10 @@ import tipos.Estado;
 import tipos.Taller;
 
 /*
- * Temática: gestión de coches en un taller de reparación.
+ * Tema: gestión de coches en un taller de reparación.
  * Clases: Coche (entidad) y Taller (contenedora con una List<Coche>).
  *
- * Decisiones de diseño:
+ * Diseño:
  * - La matrícula identifica al coche: es final y no tiene setter.
  * - El estado es un enum (RECEPCIONADO, ASIGNADO, REPARANDOSE, REPARADO,
  *   ENTREGADO), para evitar errores de escritura y poder filtrar.
