@@ -7,7 +7,7 @@ import java.util.ArrayList;
 public class Taller {
 
 	private String nombre;
-	private List<Coche> coches;
+	private List<Coche> coches; // La lista es privada y se crea vacía en el constructor; solo se modifica con agregar y eliminarPorId
 
 	public Taller(String nombre) {
 		validarTexto(nombre, "El nombre");
@@ -24,10 +24,14 @@ public class Taller {
 		this.nombre = nombre;
 	}
 
+	// Devuelve una copia para que no se pueda modificar la lista interna desde fuera
+	
 	public List<Coche> getCoches() {
 		return new ArrayList<>(coches);
 	}
 
+	// No admite coches null ni matrículas repetidas, devuelve true si se ha añadido
+	
 	public Boolean agregar(Coche coche) {
 		if (coche == null || buscarPorId(coche.getMatricula()) != null) {
 			return false;
@@ -36,6 +40,8 @@ public class Taller {
 		return true;
 	}
 
+	// Devuelve el coche encontrado o null si no existe
+	
 	public Coche buscarPorId(String matricula) {
 		for (Coche c : coches) {
 			if (c.getMatricula().equals(matricula)) {
@@ -45,6 +51,8 @@ public class Taller {
 		return null;
 	}
 
+	// Devuelve true si el coche existía y se ha eliminado, false si no estaba
+	
 	public Boolean eliminarPorId(String matricula) {
 		Coche c = buscarPorId(matricula);
 		if (c == null) {
@@ -58,6 +66,8 @@ public class Taller {
 
 	}
 
+	// Devuelve una lista nueva con los coches de ese estado; la lista original no se modifica
+	
 	public List<Coche> filtrarPorEstado(Estado estado) {
 		List<Coche> res = new ArrayList<>();
 		for (Coche c : coches) {
@@ -70,6 +80,8 @@ public class Taller {
 		return res;
 	}
 
+	// Devuelve null si el taller está vacío
+	
 	public Coche obtenerCocheMasCaro() {
 		Coche mayor = null;
 		for (Coche c : coches) {
@@ -79,6 +91,8 @@ public class Taller {
 		}
 		return mayor;
 	}
+	
+	// Devuelve 0.0 si el taller está vacío, para no dividir entre cero
 	
 	public Double calcularPrecioMedio() {
 	    if (coches.isEmpty()) {
@@ -91,6 +105,8 @@ public class Taller {
 	    return suma / coches.size();
 	}
 
+	// Operación específica del taller: cuenta los coches ya reparados
+	
 	public Integer contarCochesReparados() {
 	    Integer contador = 0;
 	    for (Coche c : coches) {

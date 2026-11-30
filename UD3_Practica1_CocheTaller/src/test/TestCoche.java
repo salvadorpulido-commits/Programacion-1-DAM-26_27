@@ -29,6 +29,8 @@ public class TestCoche {
 
 		System.out.println("===== P1: Crear Contenedora y Objetos ===== \n");
 
+		// Hay estados repetidos (dos REPARADO y dos ASIGNADO) para que la operacion tenga sentido
+		
 		Taller taller = new Taller("Nervion");
 		Coche c1 = new Coche("1234ABC", "Seat", "Altea", 100.00, Estado.RECEPCIONADO);
 		Coche c2 = new Coche("SE0120DP", "Vw", "GolfIV", 200.00, Estado.ASIGNADO);
@@ -111,6 +113,7 @@ public class TestCoche {
 		System.out.println("Precio con descuento: " + c1.getPrecioEstimado());
 		
 		//Valor no valido con try/catch
+		// El 30 % supera el límite, así que lanza IllegalArgumentException y el precio no cambia
 		
 		try { 
 			c1.aplicarDescuento(30.0);

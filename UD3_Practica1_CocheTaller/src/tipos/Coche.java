@@ -2,13 +2,14 @@ package tipos;
 
 public class Coche {
 	
-	private final String matricula;
+	private final String matricula; // La matrícula es el id del coche: es final, se asigna en el constructor y no tiene setter
 	private String marca;
 	private String modelo;
-	private Double precioEstimado;
-	private Estado estado;
+	private Double precioEstimado; // Dato numérico para hacer los cálculos del taller (más caro, media, IVA)
+	private Estado estado; // Estado del coche dentro del taller (enum para evitar errores de escritura)
 	
 	
+	// El constructor valida todos los datos antes de asignarlos, así nunca existe un coche a medias
 	public Coche(String matricula, String marca, String modelo, Double precioEstimado, Estado estado) {
 		
 		validarTexto(matricula, "La matrícula");
@@ -83,6 +84,8 @@ public class Coche {
 				+ precioEstimado + ", estado=" + estado + "]";
 	}
 	
+	// Comprueba null primero y después isBlank(), para no provocar NullPointerException
+	
 	private static void validarTexto(String texto, String campo) {
 	    if (texto == null || texto.isBlank()) {
 	        throw new IllegalArgumentException(campo + " no puede estar vacío");
@@ -101,7 +104,9 @@ public class Coche {
 		}
 	}
 
-		
+	// Método de comportamiento: rebaja el precio con una regla de negocio
+	// (descuento máximo del 20 %)
+	
 	public void aplicarDescuento (Double porcentaje) {
 		if (porcentaje == null || porcentaje <= 0 || porcentaje > 20 ) {
 			throw new IllegalArgumentException("El porcentaje debe estar entre 0 y 20");
@@ -109,6 +114,8 @@ public class Coche {
 		this.precioEstimado = this.precioEstimado - (this.precioEstimado * porcentaje / 100);
 		
 	}
+	
+	// Valor calculado: se obtiene a partir del precio (IVA del 21 %)
 	
 	public Double calcularPrecioConIva() {
 		return precioEstimado * 1.21;
