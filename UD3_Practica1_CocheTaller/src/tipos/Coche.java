@@ -2,14 +2,15 @@ package tipos;
 
 public class Coche {
 	
-	private final String matricula; // La matrícula es el id del coche: es final, se asigna en el constructor y no tiene setter
+	private final String matricula; // La matrícula es el id del coche,es final, se asigna en el constructor y no tiene setter
 	private String marca;
 	private String modelo;
 	private Double precioEstimado; // Dato numérico para hacer los cálculos del taller (más caro, media, IVA)
 	private Estado estado; // Estado del coche dentro del taller (enum para evitar errores de escritura)
 	
 
-	// El constructor valida todos los datos antes de asignarlos, así nunca existe un coche a medias
+	// El constructor valida todos los datos antes de asignarlos.
+	
 	public Coche(String matricula, String marca, String modelo, Double precioEstimado, Estado estado) {
 		
 		validarTexto(matricula, "La matrícula");
