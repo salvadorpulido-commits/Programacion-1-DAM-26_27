@@ -82,13 +82,13 @@ public class Taller {
 	// Devuelve null si el taller está vacío
 	
 	public Coche obtenerCocheMasCaro() {
-		Coche mayor = null;
+		Coche masCaro = null;
 		for (Coche c : coches) {
-			if (mayor == null || c.getPrecioEstimado().compareTo(mayor.getPrecioEstimado()) > 0) {
-				mayor = c;
+			if (masCaro == null || c.getPrecioEstimado().compareTo(masCaro.getPrecioEstimado()) > 0) {
+				masCaro = c;
 			}
 		}
-		return mayor;
+		return masCaro;
 	}
 	
 	// Devuelve 0.0 si el taller está vacío, para no dividir entre cero
