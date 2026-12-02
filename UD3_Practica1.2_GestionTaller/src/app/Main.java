@@ -1,6 +1,6 @@
 package app;
-import modelo.Coche;
-import modelo.Taller;
+import tipos.Coche;
+import tipos.Taller;
 
 public class Main {
     public static void main(String[] args) {
