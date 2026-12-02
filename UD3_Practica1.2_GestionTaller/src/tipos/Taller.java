@@ -157,15 +157,11 @@ public class Taller {
     		} else {
     			res = "CRITICO";
     		}
-    		
+    		throw new UnsupportedOperationException("Pendiente");
     	}
     		return res;
     		
-    
-    	
-        throw new UnsupportedOperationException("Pendiente");
-    
-    	
+       	
     }
 
     // TODO 2: imprimir el informe gráfico de reparaciones.
