@@ -1,6 +1,7 @@
 package tipos;
 
 import java.util.ArrayList;
+
 import java.util.List;
 
 public class Taller {
@@ -158,7 +159,7 @@ public class Taller {
     		} else {
     			res = "CRITICO";
     		}
-    		throw new UnsupportedOperationException("Pendiente");
+    	
     	}
     		return res;
     		
@@ -167,7 +168,15 @@ public class Taller {
 
     // TODO 2: imprimir el informe gráfico de reparaciones.
     public void imprimirGraficoCostes(int eurosPorAsterisco) {
-        throw new UnsupportedOperationException("Pendiente");
+    	for (Coche coche : coches) {
+    		System.out.print( coche.getMatricula() + " -> ");
+    		for (int i = 0; i < coche.getCosteReparacion()/eurosPorAsterisco; i++) {
+				System.out.print("*");
+			}
+    		
+    		System.out.println();
+		}
+      
     }
 
     // TODO 3: localizar el primer coche con revisión pendiente.
