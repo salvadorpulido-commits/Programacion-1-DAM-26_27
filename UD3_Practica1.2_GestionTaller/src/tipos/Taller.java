@@ -181,8 +181,22 @@ public class Taller {
 
     // TODO 3: localizar el primer coche con revisión pendiente.
     public Coche primeroPendienteRevision(int intervalo, int margen) {
-        throw new UnsupportedOperationException("Pendiente");
+    	Coche encontrado = null;
+    	
+        for (Coche coche : coches) {
+        	// km desde la ultima revision
+        	Integer desdeUltimarevision = coche.getKilometros() % intervalo;
+        	if (desdeUltimarevision >= intervalo - margen) {
+        		encontrado = coche;
+        		break;
+				
+			}
+        	
+        }
+        
+        return encontrado;
     }
+    
 
     // TODO 4: calcular el presupuesto de forma recursiva.
     public double getCosteTotalRecursivo() {
