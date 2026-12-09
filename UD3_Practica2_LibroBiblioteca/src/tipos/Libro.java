@@ -64,7 +64,7 @@ public class Libro {
 		return prestamos;
 	}
 
-	public boolean isPrestado() {
+	public boolean estaPrestado() {
 		return prestado;
 	}
 

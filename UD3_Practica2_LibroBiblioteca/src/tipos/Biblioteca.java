@@ -109,7 +109,7 @@ public class Biblioteca {
 	public int contarLibrosDisponibles() {
 		int disponibles = 0;
 		for (Libro libro : libros) {
-			if (!libro.isPrestado()) {
+			if (!libro.estaPrestado()) {
 				disponibles++;
 			}
 
