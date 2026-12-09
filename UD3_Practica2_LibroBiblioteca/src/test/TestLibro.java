@@ -121,6 +121,26 @@ public class TestLibro {
 	    	
 	    }
 	    
+	    //P8: Metodos equivalentes examen UD2
+	    
+	    System.out.println("\n*** P8: Metodos del examen UD2***\n");
+	    
+	    System.out.println("Precio casi Creciente: " + biblioteca.esPrecioCasiCreciente());
+	    System.out.println("Desgaste L3: " + biblioteca.clasificarDesgaste("l3"));
+	    System.out.println("Desgaste L2: " + biblioteca.clasificarDesgaste("l2"));
+	    System.out.println("Desgaste L34: " + biblioteca.clasificarDesgaste("l34"));
+	    System.out.println("Grafico de precios (1 asterisco cada 5 EUR):");
+	    biblioteca.imprimirGraficoPrecios(5);
+	    System.out.println("Primero por revisar (cada 50 prestamos, margen 5): "
+	    		+ biblioteca.primeroPendienteRevision(50, 5));
+	    System.out.println("Precio total recursivo: " + biblioteca.getPrecioTotalRecursivo());
+	    System.out.println("Precio total recursivo (vacia): " + vacia.getPrecioTotalRecursivo());
+	    System.out.println("Primera ventana de 3 libros con suma >= 90: " + biblioteca.primeraVentanaObjetivo(3, 90));
+	    System.out.println("Alternan precios bajos y altos (umbral 20): " + biblioteca.alternatesPrice(20));
+	    
+	    
+	    
+	    
 	    
 	}
 	
