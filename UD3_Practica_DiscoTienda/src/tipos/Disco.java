@@ -46,7 +46,59 @@ public class Disco {
 
 	public Disco(String referencia, String artista, String titulo, Formato formato, Double precio) {
 	
-		this(referencia, artista, titulo, artista, formato, precio, 1.0);
+		this(referencia, artista, titulo, formato,  precio, 0, 0 );
+	}
+
+	public String getArtista() {
+		return artista;
+	}
+
+	public void setArtista(String artista) {
+		this.artista = artista;
+	}
+
+	public String getTitulo() {
+		return titulo;
+	}
+
+	public void setTitulo(String titulo) {
+		this.titulo = titulo;
+	}
+
+	public Formato getFormato() {
+		return formato;
+	}
+
+	public void setFormato(Formato formato) {
+		this.formato = formato;
+	}
+
+	public Double getPrecio() {
+		return precio;
+	}
+
+	public void setPrecio(Double precio) {
+		this.precio = precio;
+	}
+
+	public int getStock() {
+		return stock;
+	}
+
+	public void setStock(int stock) {
+		this.stock = stock;
+	}
+
+	public int getVentas() {
+		return ventas;
+	}
+
+	public void setVentas(int ventas) {
+		this.ventas = ventas;
+	}
+
+	public String getReferencia() {
+		return referencia;
 	}
 	
 	
