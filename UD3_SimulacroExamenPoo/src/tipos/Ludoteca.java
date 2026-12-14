@@ -61,31 +61,107 @@ public class Ludoteca {
 	}
 
 	// Nueva lista con los videojuegos no jugados
-	
+
 	public List<Videojuego> obtenerPendientes() {
 		List<Videojuego> pendientes = new ArrayList<>();
 		for (Videojuego v : videojuegos) {
 			if (!v.getCompletado()) {
 				pendientes.add(v);
-				
+
 			}
 		}
 		return pendientes;
 	}
-	
+
 	// metodo masJugado
-	
+
 	public Videojuego masJugado() {
 		Videojuego mejor = null;
 		for (Videojuego v : videojuegos) {
 			if (mejor == null || v.getMinutosJugados() > mejor.getMinutosJugados()) {
 				mejor = v;
-				
+
 			}
-			
+
 		}
 		return mejor;
 	}
+
+	// Contar parejas
+
+	public Integer contarParejas(Integer objetivo) {
+		Integer parejas = 0;
+		for (int i = 0; i < videojuegos.size(); i++) {
+			// j empieza en i+1, asi no se empareja un juego consigo mismo
+			// y la pareja (A,B) se cuenta una vez sin repetir (B,A)
+			for (int j = 1; j < videojuegos.size(); j++) {
+				if (videojuegos.get(i).getMinutosJugados() + videojuegos.get(j).getMinutosJugados() == objetivo) {
+					parejas++;
+				}
+			}
+
+		}
+		return parejas;
+	}
+
+	// mayor racha creciente
+
+	public Integer mayorRachaCreciente() {
+		Integer mejor = 0;
+		Integer actual = 0;
+		for (Integer i = 0; i < videojuegos.size(); i++) {
+			if (i> 0 && videojuegos.get(i).getMinutosJugados() 
+				> videojuegos.get(i-1).getMinutosJugados()) {
+				actual++;  //sigue creciendo, la racha se alarga
+			} else {
+				actual = 1;  // empieza racha nueva (o si no crece)
+
+			}
+			if (actual > mejor) {
+				mejor = actual; // se comprueba en cada paso, asi tambien cuenta la racha final
+			}
+			
+		}
+			return mejor;
+	}
 	
-	// Contar parejas 
+	// Contar completados recursivo
+	
+	public Integer contarCompletadosRecursivo() {
+		return contarContempladosDesde(0);
+		
+	}
+	
+	private Integer contarContempladosDesde(Integer indice) {
+		Integer total;
+		if (indice >= videojuegos.size()) {
+			// caso base, no quedan videojuegos por mirar
+			total = 0;
+		} else {
+			// Caso recursivo: cuenta los del resto y suma 1 si este está completado
+			total = contarContempladosDesde(indice + 1);
+			if (videojuegos.get(indice).getCompletado()) {
+				total++;
+			}
+		}
+		return total;
+	}
+	
+	// First videogame with more minutes played than the previous and the next one
+	
+	 public Videojuego firstLocalMaximum() {
+	        Videojuego result = null;
+	        // The first and last games can't be local maxima, so we skip them.
+	        // With fewer than three games the loop never runs and we return null.
+	        for (Integer i = 1; i < videojuegos.size() - 1; i++) {
+	            Integer previous = videojuegos.get(i - 1).getMinutosJugados();
+	            Integer current = videojuegos.get(i).getMinutosJugados();
+	            Integer next = videojuegos.get(i + 1).getMinutosJugados();
+	            if (current > previous && current > next) {
+	                result = videojuegos.get(i);
+	                break; // stop at the first one
+	            }
+	        }
+	        return result;
+	    }
 }
