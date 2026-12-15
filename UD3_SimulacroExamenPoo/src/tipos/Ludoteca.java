@@ -16,6 +16,7 @@ public class Ludoteca {
 
 	public String getNombre() {
 		return nombre;
+		
 	}
 
 	// Hacemos una copia de la lista para no modificar la interna
@@ -28,29 +29,29 @@ public class Ludoteca {
 	// Busca videojuego por codigo
 
 	public Videojuego buscarVideojuego(String codigo) {
-		Videojuego encontrado = null;
+		Videojuego res = null;
 		if (codigo != null) {
 			for (Videojuego v : videojuegos) {
 				if (v.getCodigo().equals(codigo)) {
-					encontrado = v;
+					res = v;
 					break;
 
 				}
 			}
 		}
-		return encontrado;
+		return res;
 	}
 
 	// Agregar videojuego y comprobar duplicados
 
 	public boolean agregarVideojuego(Videojuego videojuego) {
-		Boolean agregado = false;
+		Boolean res = false;
 		if (videojuego != null && buscarVideojuego(videojuego.getCodigo()) == null) {
 			videojuegos.add(videojuego);
-			agregado = true;
+			res = true;
 
 		}
-		return agregado;
+		return res;
 
 	}
 
@@ -63,28 +64,28 @@ public class Ludoteca {
 	// Nueva lista con los videojuegos no jugados
 
 	public List<Videojuego> obtenerPendientes() {
-		List<Videojuego> pendientes = new ArrayList<>();
+		List<Videojuego> res = new ArrayList<>();
 		for (Videojuego v : videojuegos) {
 			if (!v.getCompletado()) {
-				pendientes.add(v);
+				res.add(v);
 
 			}
 		}
-		return pendientes;
+		return res;
 	}
 
 	// metodo masJugado
 
 	public Videojuego masJugado() {
-		Videojuego mejor = null;
+		Videojuego res = null;
 		for (Videojuego v : videojuegos) {
-			if (mejor == null || v.getMinutosJugados() > mejor.getMinutosJugados()) {
-				mejor = v;
+			if (res == null || v.getMinutosJugados() > res.getMinutosJugados()) {
+				res = v;
 
 			}
 
 		}
-		return mejor;
+		return res;
 	}
 
 	// Contar parejas

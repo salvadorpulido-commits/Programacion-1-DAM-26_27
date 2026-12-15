@@ -43,7 +43,7 @@ public class Videojuego {
 	
 	// Solo suma si los minutos son positivosw o si el juego no esta completado
 	public void jugar (Integer minutos) {
-		if (minutos!= null & minutos > 0 && !completado) {
+		if (minutos > 0 && !completado) {
 			minutosJugados += minutos;			
 		}
 	}
@@ -66,30 +66,24 @@ public class Videojuego {
 				+ ", completado=" + completado + "]";
 	}
 
-
-	// Sobreescribir equals
-	@Override
-	public boolean equals(Object obj) {
-		boolean iguales = false;
-		
-		if (this == obj) {
-			iguales = true;
-		
-		} else if (obj != null && getClass() == obj.getClass()) {
-			Videojuego otro = (Videojuego) obj;
-			iguales = Objects.equals(codigo, otro.codigo);
-		}
-			return iguales;
-	}
 	
-	//Sobreescribe hashCode solo usa el codigo
+	// Sobreescribir equals
 	
 	@Override
 	public int hashCode() {
-		return Objects.hashCode(codigo);
+		return Objects.hash(codigo);
 	}
-	
-	
-	
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		Videojuego other = (Videojuego) obj;
+		return Objects.equals(codigo, other.codigo);
+	}	
 	
 }
