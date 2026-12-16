@@ -2,7 +2,7 @@ package tipos;
 
 public class Disco {
 	
-	private final String referencia; // id, fial va sin setter
+	private final String referencia; // id, final va sin setter
 	private String artista;
 	private String titulo;
 	private Formato formato;
@@ -49,60 +49,58 @@ public class Disco {
 		this(referencia, artista, titulo, formato,  precio, 0, 0 );
 	}
 
-	public String getArtista() {
-		return artista;
+	public String getReferencia() {
+		return referencia;
 	}
 
-	public void setArtista(String artista) {
-		this.artista = artista;
+	public String getArtista() {
+		return artista;
 	}
 
 	public String getTitulo() {
 		return titulo;
 	}
 
-	public void setTitulo(String titulo) {
-		this.titulo = titulo;
-	}
-
 	public Formato getFormato() {
 		return formato;
-	}
-
-	public void setFormato(Formato formato) {
-		this.formato = formato;
 	}
 
 	public Double getPrecio() {
 		return precio;
 	}
 
-	public void setPrecio(Double precio) {
-		this.precio = precio;
-	}
-
 	public int getStock() {
 		return stock;
-	}
-
-	public void setStock(int stock) {
-		this.stock = stock;
 	}
 
 	public int getVentas() {
 		return ventas;
 	}
 
-	public void setVentas(int ventas) {
-		this.ventas = ventas;
+	public void setTitulo(String titulo) {
+		if (titulo == null || titulo.isBlank()) {
+			throw new IllegalArgumentException("El titulo es obligatorio. ");			
+		}
+		this.titulo = titulo;
 	}
 
-	public String getReferencia() {
-		return referencia;
+	public void setPrecio(double precio) {
+		if (!Double.isFinite(precio) || precio < 0) {
+			throw new IllegalArgumentException("Precio invalido. ");
+			}
+		this.precio = precio;
 	}
 	
+	// Metodo de comportamiento: vender baja el stock y sube las ventas, sin pasar el total de existencias.
 	
-	
-	
+	public void vender(int unidades) {
+		if (unidades <= 0) {
+			throw new IllegalArgumentException("Las unidades deben ser mayores que cero. ");
+			
+		
+			
+		}
+		
+	}
 
 }
