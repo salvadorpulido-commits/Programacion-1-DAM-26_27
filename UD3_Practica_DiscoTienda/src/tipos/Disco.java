@@ -1,5 +1,7 @@
 package tipos;
 
+import java.util.Objects;
+
 public class Disco {
 	
 	private final String referencia; // id, final va sin setter
@@ -96,11 +98,45 @@ public class Disco {
 	public void vender(int unidades) {
 		if (unidades <= 0) {
 			throw new IllegalArgumentException("Las unidades deben ser mayores que cero. ");
-			
-		
-			
+		}
+			if (unidades > stock) {
+				throw new IllegalArgumentException("No hay stock suficiente. ");
+							
+			}
+			stock -= unidades;
+			ventas += unidades;
 		}
 		
+		// Propiedad calculada: Dinero que hay parado en estanteria con este disco
+	
+		public double getValorStock() {
+			return precio * stock;
+		}
+
+		@Override
+		public String toString() {
+			return "Disco [referencia=" + referencia + ", artista=" + artista + ", titulo=" + titulo + ", formato="
+					+ formato + ", precio=" + precio + ", stock=" + stock + ", ventas=" + ventas + "]";
+		}
+
+		@Override
+		public int hashCode() {
+			return Objects.hash(referencia);
+		}
+
+		@Override
+		public boolean equals(Object obj) {
+			if (this == obj)
+				return true;
+			if (obj == null)
+				return false;
+			if (getClass() != obj.getClass())
+				return false;
+			Disco other = (Disco) obj;
+			return Objects.equals(referencia, other.referencia);
+		}
+		
+				
 	}
 
-}
+
