@@ -64,7 +64,7 @@ public class Ludoteca {
 	// Nueva lista con los videojuegos no jugados
 
 	public List<Videojuego> obtenerPendientes() {
-		List<Videojuego> res = new ArrayList<>();
+		List<Videojuego> res = new ArrayList<Videojuego>();
 		for (Videojuego v : videojuegos) {
 			if (!v.getCompletado()) {
 				res.add(v);
@@ -91,18 +91,20 @@ public class Ludoteca {
 	// Contar parejas
 
 	public Integer contarParejas(Integer objetivo) {
-		Integer parejas = 0;
+		Integer res = 0;
 		for (int i = 0; i < videojuegos.size(); i++) {
 			// j empieza en i+1, asi no se empareja un juego consigo mismo
 			// y la pareja (A,B) se cuenta una vez sin repetir (B,A)
 			for (int j = 1; j < videojuegos.size(); j++) {
-				if (videojuegos.get(i).getMinutosJugados() + videojuegos.get(j).getMinutosJugados() == objetivo) {
-					parejas++;
+				Videojuego unVideojuego = videojuegos.get(i);
+				Videojuego otroVideojuego = videojuegos.get(j);
+				if (objetivo.equals(unVideojuego.getMinutosJugados()+otroVideojuego.getMinutosJugados())) {
+					res++;
 				}
 			}
 
 		}
-		return parejas;
+		return res;
 	}
 
 	// mayor racha creciente
@@ -128,24 +130,32 @@ public class Ludoteca {
 	
 	// Contar completados recursivo
 	
-	public Integer contarCompletadosRecursivo() {
-		return contarContempladosDesde(0);
 		
+		
+	public Integer contarCompletadosRecursivo() {
+
+	    return contarCompletadosRecursivo(0);
 	}
-	
-	private Integer contarContempladosDesde(Integer indice) {
-		Integer total;
-		if (indice >= videojuegos.size()) {
-			// caso base, no quedan videojuegos por mirar
-			total = 0;
-		} else {
-			// Caso recursivo: cuenta los del resto y suma 1 si este está completado
-			total = contarContempladosDesde(indice + 1);
-			if (videojuegos.get(indice).getCompletado()) {
-				total++;
-			}
-		}
-		return total;
+
+	private Integer contarCompletadosRecursivo(int i) {
+
+	    int contador = 0;
+
+	    // Caso base: hemos llegado al final de la lista.
+	    if (i == videojuegos.size()) {
+	        contador = 0;
+	    } else {
+
+	        // Caso recursivo: contamos el videojuego actual
+	        // si está completado y continuamos con el siguiente.
+	        if (videojuegos.get(i).getCompletado()) {
+	            contador = 1 + contarCompletadosRecursivo(i + 1);
+	        } else {//en este caso no sumamos pero aun asi hay q pasar al siguiente.
+	            contador = contarCompletadosRecursivo(i + 1);
+	        }
+	    }
+
+	    return contador;
 	}
 	
 	// First videogame with more minutes played than the previous and the next one
