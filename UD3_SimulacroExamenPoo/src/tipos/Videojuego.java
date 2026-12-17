@@ -17,6 +17,7 @@ public class Videojuego {
 	}
 
 	// segundo constructor, llamamos al primer constructor con .this
+	
 	public Videojuego(String codigo, String titulo) {
 		this(codigo, titulo, 0, false);
 	}
