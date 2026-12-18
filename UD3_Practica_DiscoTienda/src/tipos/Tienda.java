@@ -95,16 +95,16 @@ public class Tienda {
 	
 	// Calcular precio medio
 	
-	public double CalcularPrecioMedio() {
-		double media = 0.0;
-		if (!discos.isEmpty()) {
-			double suma = 0.0;
-			for (Disco disco : discos) {
-				suma += disco.getPrecio();			
-		}
-		media = suma / discos.size();
-	}
-	return media;
+	 public double calcularPrecioMedio() {
+	        double media = 0.0;
+	        if (!discos.isEmpty()) {
+	            double suma = 0.0;
+	            for (Disco disco : discos) {
+	                suma += disco.getPrecio();
+	            }
+	            media = suma / discos.size();
+	        }
+	        return media;
 	
     }
 	
