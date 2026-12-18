@@ -30,11 +30,11 @@ public class Biblioteca {
 	// No admite null ni libros con mismo ISBN (equals compara por ISBN)
 
 	public boolean agregar(Libro libro) {
-        boolean agregado = false;
+        boolean res = false;
         if (libro != null && !libros.contains(libro)) {
-            agregado = libros.add(libro);
+            res = libros.add(libro);
         }
-        return agregado;
+        return res;
     }
 
 	
