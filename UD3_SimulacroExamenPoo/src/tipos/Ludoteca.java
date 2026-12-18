@@ -158,6 +158,26 @@ public class Ludoteca {
 	    return contador;
 	}
 	
+	//	suma recursivo
+	//	
+	//	public Integer sumarPrestamosRecursivo() {
+	//		return sumarPrestamosRecursivo(0);
+	//	}
+	//
+	//	private Integer sumarPrestamosRecursivo(int i) {
+	//		Integer suma = 0;
+	//
+	//		// Caso base: hemos llegado al final de la lista.
+	//		if (i == libros.size()) {
+	//			suma = 0;
+	//		} else {
+	//			// Caso recursivo: el libro actual mas la suma de los siguientes.
+	//			suma = libros.get(i).getPrestamos() + sumarPrestamosRecursivo(i + 1);
+	//		}
+	//
+	//		return suma;
+	//	}
+	
 	// First videogame with more minutes played than the previous and the next one
 	
 	 public Videojuego firstLocalMaximum() {
@@ -175,4 +195,48 @@ public class Ludoteca {
 	        }
 	        return result;
 	    }
+	 
+	 //Buscar minimo 
+	 
+	// Primer libro con menos prestamos que el anterior y que el siguiente
+	// public Libro primerMinimoLocal() {
+	// Libro resultado = null;
+	//  El primer y el ultimo libro no pueden ser minimos locales, asi que los saltamos.
+	//  Con menos de tres libros el bucle no se ejecuta y devolvemos null.
+	// 	for (int i = 1; i < libros.size() - 1; i++) {
+	// 		Integer anterior = libros.get(i - 1).getPrestamos();
+	// 		Integer actual = libros.get(i).getPrestamos();
+	// 		Integer siguiente = libros.get(i + 1).getPrestamos();
+	// 		if (actual < anterior && actual < siguiente) {
+	//			resultado = libros.get(i);
+	// 			break; // paramos en el primero que encontremos
+	// 		}
+	// 	}
+	// 	return resultado;
+	//  }
+	 
+	
+	 
+	 
+	 //	 contar parejas en ingles
+	 
+	// Number of pairs of books whose loans add up exactly to the target
+	//	 public Integer countPairs(Integer target) {
+	//	 	Integer result = 0;
+	//	 	for (int i = 0; i < libros.size(); i++) {
+	//	 		// j starts at i + 1: a book is never paired with itself
+	//	 		// and each pair (A,B) is counted once, not again as (B,A)
+	//	 		for (int j = i + 1; j < libros.size(); j++) {
+	//	 			Integer first = libros.get(i).getPrestamos();
+	//	 			Integer second = libros.get(j).getPrestamos();
+	//	 			if (target.equals(first + second)) {
+	//	 				result++;
+	//	 			}
+	//	 		}
+	//	 	}
+	//	 	return result;
+	//	 }
+	 
+	 
+	 
 }
